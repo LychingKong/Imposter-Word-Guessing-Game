@@ -11,6 +11,7 @@ A pass-and-play party game for 3 or more players on one phone. Everyone sees the
 | `build.js` | Puts the word packs into the template and writes `index.html` |
 | `index.html` | The built game. This is what gets served |
 | `favicon.svg` | Browser tab icon |
+| `og-image.png` | 1200×630 link preview image for social shares and chat apps |
 | `vercel.json` | Vercel settings: runs the build, serves the folder |
 
 No dependencies and no framework. You only need Node.js to run the build.
