@@ -8,8 +8,10 @@ A pass-and-play party game for 3 or more players on one phone. Everyone sees the
 | --- | --- |
 | `src/template.html` | The whole game: HTML, CSS and JavaScript in one file |
 | `src/packs.json` | Word packs: 6 packs × 40 words, each word with a hint for the imposter |
-| `build.js` | Puts the word packs into the template and writes `index.html` |
+| `build.js` | Puts the word packs into the template and writes `index.html` and `sw.js` |
 | `index.html` | The built game. This is what gets served |
+| `sw.js` | Service worker that saves the game for offline play. Written by the build |
+| `fonts/` | Archivo and Plus Jakarta Sans, with their licences (SIL OFL) |
 | `favicon.svg` | Browser tab icon |
 | `og-image.png` | 1200×630 link preview image for social shares and chat apps |
 | `vercel.json` | Vercel settings: runs the build, serves the folder |
@@ -22,7 +24,11 @@ No dependencies and no framework. You only need Node.js to run the build.
 2. Run `npm run build` (or `node build.js`).
 3. Open `index.html` in a browser, or run `npx serve .` and open the link on your phone (same Wi-Fi).
 
-Always commit the rebuilt `index.html` too, so the repo works even without a build step.
+Always commit the rebuilt `index.html` and `sw.js` too, so the repo works even without a build step.
+
+## Offline play
+
+Open the game once with internet. After that it opens and refreshes with Wi-Fi off. This needs HTTPS (Vercel provides it) or `localhost`. A phone opening your computer's IP address over plain HTTP won't save the game.
 
 ## Deploy to Vercel
 
