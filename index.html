@@ -205,8 +205,12 @@ h1{font-size:clamp(34px,10vw,46px)} h2{font-size:26px} p{margin:0}
 .bar i{display:block;height:100%;background:var(--yellow);width:100%;transition:width .25s linear}
 .b-ink .set small{opacity:.7}
 .b-ink .step button,.b-ink .btn.light{border-color:var(--paper)}
+/* offline toast: sits at the top so it never covers the game buttons */
+.toast{position:fixed;z-index:100;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);width:max-content;max-width:calc(100% - 24px);transform:translate(-50%,-12px);background:var(--strong);color:var(--onstrong);border:2.5px solid var(--onstrong);border-radius:999px;padding:11px 20px;font:700 15px/1.3 var(--body);text-align:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 </style>
 <div class="app" id="app"></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
 const PACKS = [{"id":"food","name":"Food","category":"Food","words":[["Pizza","Slice"],["Sushi","Japan"],["Fried rice","Wok"],["Pancakes","Syrup"],["Ice cream","Cone"],["Burger","Grill"],["Noodle soup","Chopsticks"],["Mango","Tropical"],["Chocolate","Cocoa"],["Popcorn","Cinema"],["Omelette","Breakfast"],["Dumplings","Steam"],["Watermelon","Seeds"],["Pasta","Italy"],["Sandwich","Lunchbox"],["Coffee","Morning"],["Honey","Sticky"],["Cheese","Mouse"],["Tacos","Mexico"],["Banana","Peel"],["Curry","Spicy"],["Salad","Green"],["Donut","Hole"],["Peanut butter","Spread"],["Pineapple","Spiky"],["French fries","Salt"],["Steak","Knife"],["Bread","Oven"],["Egg roll","Crispy"],["Coconut","Palm tree"],["Soy sauce","Dip"],["Chili","Hot"],["Yogurt","Cup"],["Cupcake","Party"],["Orange juice","Glass"],["Cereal","Bowl"],["Barbecue","Smoke"],["Lemonade","Sour"],["Avocado","Toast"],["Hot pot","Table"]]},{"id":"animals","name":"Animals","category":"Animals","words":[["Elephant","Big ears"],["Penguin","Ice"],["Giraffe","Tall"],["Octopus","Ink"],["Kangaroo","Pouch"],["Butterfly","Wings"],["Crocodile","River"],["Dolphin","Smart"],["Owl","Night"],["Monkey","Tree"],["Tiger","Stripes"],["Bat","Cave"],["Turtle","Shell"],["Camel","Desert"],["Panda","Bamboo"],["Shark","Fin"],["Snake","Slither"],["Rabbit","Carrot"],["Horse","Saddle"],["Spider","Web"],["Eagle","Sky"],["Frog","Pond"],["Zebra","Black and white"],["Gorilla","Strong"],["Lobster","Claws"],["Peacock","Feathers"],["Squirrel","Nuts"],["Whale","Ocean"],["Hedgehog","Prickly"],["Flamingo","Pink"],["Cow","Milk"],["Duck","Quack"],["Bee","Buzz"],["Wolf","Howl"],["Ant","Tiny"],["Seahorse","Coral"],["Parrot","Talk"],["Chameleon","Color"],["Goat","Horns"],["Jellyfish","Sting"]]},{"id":"places","name":"Places","category":"Places","words":[["Airport","Ticket"],["Beach","Sand"],["Library","Quiet"],["Hospital","Doctor"],["Zoo","Cage"],["Cinema","Screen"],["Supermarket","Trolley"],["School","Bell"],["Museum","History"],["Gym","Sweat"],["Bus station","Waiting"],["Farm","Tractor"],["Night market","Stalls"],["Bakery","Smell"],["Lighthouse","Coast"],["Stadium","Crowd"],["Desert","Dry"],["Waterfall","Splash"],["Pharmacy","Medicine"],["Barber shop","Chair"],["Playground","Slide"],["Island","Boat"],["Train station","Platform"],["Bridge","Cross"],["Castle","King"],["Hotel","Key card"],["Rooftop","View"],["Campsite","Tent"],["Swimming pool","Lane"],["Post office","Stamp"],["Laundromat","Spin"],["Karaoke bar","Microphone"],["Volcano","Lava"],["Cave","Dark"],["Skyscraper","Floors"],["Garden","Flowers"],["Parking lot","Cars"],["Elevator","Buttons"],["Harbor","Ships"],["Classroom","Desk"]]},{"id":"jobs","name":"Jobs","category":"Jobs","words":[["Teacher","Homework"],["Chef","Kitchen"],["Pilot","Cockpit"],["Dentist","Teeth"],["Farmer","Harvest"],["Firefighter","Hose"],["Photographer","Lens"],["Barber","Scissors"],["Judge","Court"],["Mechanic","Wrench"],["Singer","Stage"],["Nurse","Ward"],["Taxi driver","Meter"],["Plumber","Pipes"],["Painter","Brush"],["Magician","Trick"],["Lifeguard","Whistle"],["Tailor","Needle"],["Astronaut","Space"],["Librarian","Shelves"],["Detective","Clues"],["Baker","Dough"],["DJ","Turntable"],["Fisherman","Net"],["Electrician","Wires"],["Journalist","News"],["Referee","Card"],["Architect","Blueprint"],["Cashier","Register"],["Tour guide","Group"],["Waiter","Tray"],["Pharmacist","Pills"],["Carpenter","Wood"],["Clown","Circus"],["Veterinarian","Pets"],["Programmer","Code"],["Coach","Team"],["Monk","Robe"],["Miner","Helmet"],["Actor","Script"]]},{"id":"objects","name":"Everyday objects","category":"Everyday objects","words":[["Umbrella","Rain"],["Toothbrush","Bathroom"],["Mirror","Reflection"],["Scissors","Cut"],["Backpack","Straps"],["Candle","Flame"],["Keys","Lock"],["Pillow","Soft"],["Headphones","Music"],["Clock","Time"],["Ladder","Climb"],["Wallet","Pocket"],["Sunglasses","Bright"],["Flashlight","Beam"],["Remote control","Couch"],["Kettle","Boil"],["Broom","Sweep"],["Blanket","Warm"],["Bicycle","Pedal"],["Charger","Cable"],["Notebook","Pages"],["Electric fan","Breeze"],["Suitcase","Travel"],["Razor","Shave"],["Towel","Dry"],["Soap","Bubbles"],["Hammer","Nail"],["Lamp","Light"],["Sandals","Feet"],["Calculator","Numbers"],["Spoon","Soup"],["Helmet","Head"],["Balloon","Pop"],["Camera","Photo"],["Stapler","Paper"],["Water bottle","Thirsty"],["Battery","Power"],["Doorbell","Ring"],["Thermometer","Fever"],["Hairbrush","Tangles"]]},{"id":"cambodia","name":"Cambodia","category":"Cambodia","words":[["Angkor Wat","Sunrise"],["Tuk-tuk","Ride"],["Fish amok","Banana leaf"],["Mekong River","Water"],["Kampot pepper","Spice"],["Phnom Penh","Capital"],["Siem Reap","Tourists"],["Water Festival","Boat race"],["Krama scarf","Checkered"],["Num banh chok","Morning"],["Lok lak","Beef"],["Sihanoukville","Coast"],["Tonle Sap","Lake"],["Cyclo","Pedal"],["Apsara dance","Hands"],["Palm sugar","Sweet"],["Khmer New Year","April"],["Bayon temple","Faces"],["Rice field","Green"],["Pchum Ben","Ancestors"],["Kep crab","Seafood"],["Coconut water","Straw"],["Moto taxi","Helmet"],["Riel","Money"],["Wat Phnom","Hill"],["Silver Pagoda","Palace"],["Independence Monument","Roundabout"],["Kulen Mountain","Waterfall"],["Ox cart","Wheels"],["Water buffalo","Mud"],["Lotus flower","Pond"],["Num ansom","Wrapped"],["Kuy teav","Broth"],["Bamboo train","Tracks"],["Floating village","Stilts"],["Ta Prohm","Roots"],["Sugarcane juice","Press"],["Green mango","Sour"],["Rice wine","Jar"],["Battambang","West"]]}];
 const KEY = 'imposter-pass-and-play-v2';
@@ -519,7 +523,27 @@ try { window.claude && window.claude.hot && window.claude.hot.snapshot(() => S);
 (window.claude && window.claude.hot && window.claude.hot.ready) ? window.claude.hot.ready(start) : start(window.claude && window.claude.hot && window.claude.hot.data);
 
 /* offline: the service worker (written by build.js) saves the game on the first visit */
-if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('/sw.js').catch(() => {});
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 5000);
+}
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  const updating = !!navigator.serviceWorker.controller; // an older copy was already saved
+  const seen = new Set();
+  // A worker only activates after every file is saved, so that is when the download is done.
+  const watch = w => {
+    if (!w || seen.has(w)) return;
+    seen.add(w);
+    w.addEventListener('statechange', () => {
+      if (w.state === 'activated') toast(updating ? 'Update downloaded. Refresh to get it.' : 'Download finished. You can play offline now.');
+    });
+  };
+  navigator.serviceWorker.register('/sw.js').then(reg => {
+    watch(reg.installing);
+    reg.addEventListener('updatefound', () => watch(reg.installing));
+  }).catch(() => {});
+}
 </script>
 </body>
 </html>

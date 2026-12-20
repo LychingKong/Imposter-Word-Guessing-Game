@@ -1,5 +1,5 @@
 // Written by build.js. Do not edit.
-const CACHE = 'imposter-cca32356ab44';
+const CACHE = 'imposter-5eee20507303';
 const URLS = ["/","/favicon.svg","/fonts/archivo-800-italic-latin-ext.woff2","/fonts/archivo-800-italic-latin.woff2","/fonts/archivo-800-latin-ext.woff2","/fonts/archivo-800-latin.woff2","/fonts/archivo-900-italic-latin-ext.woff2","/fonts/archivo-900-italic-latin.woff2","/fonts/archivo-900-latin-ext.woff2","/fonts/archivo-900-latin.woff2","/fonts/plus-jakarta-sans-500-latin-ext.woff2","/fonts/plus-jakarta-sans-500-latin.woff2","/fonts/plus-jakarta-sans-600-latin-ext.woff2","/fonts/plus-jakarta-sans-600-latin.woff2","/fonts/plus-jakarta-sans-700-latin-ext.woff2","/fonts/plus-jakarta-sans-700-latin.woff2","/fonts/plus-jakarta-sans-800-latin-ext.woff2","/fonts/plus-jakarta-sans-800-latin.woff2"];
 
 self.addEventListener('install', e => {

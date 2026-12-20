@@ -28,7 +28,7 @@ Always commit the rebuilt `index.html` and `sw.js` too, so the repo works even w
 
 ## Offline play
 
-Open the game once with internet. After that it opens and refreshes with Wi-Fi off. This needs HTTPS (Vercel provides it) or `localhost`. A phone opening your computer's IP address over plain HTTP won't save the game.
+Open the game once with internet and wait for the "Download finished" message. After that it opens and refreshes with Wi-Fi off. This needs HTTPS (Vercel provides it) or `localhost`. A phone opening your computer's IP address over plain HTTP won't save the game.
 
 ## Deploy to Vercel
 
